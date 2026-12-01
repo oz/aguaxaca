@@ -59,7 +59,7 @@ See below for a list of known variables, for example.
 ```
 docker run ozzz/aguaxaca:latest \
   -v ./data:/data \
-  -e /etc/default/aguaxaca \
+  --env-file /etc/default/aguaxaca \
   aguaxaca collect
 ```
 

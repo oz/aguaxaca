@@ -1,6 +1,6 @@
 on: [push]
 jobs:
-  build:
+  test:
     runs-on: amd64
     container:
       image: golang:1.27-alpine
@@ -20,11 +20,11 @@ jobs:
           key: "${{ runner.os }}-go-${{ hashFiles('go.sum') }}"
           restore-keys: |
              ${{ runner.os }}-go-
-      - name: build aguaxaca
-        run: CGO_ENABLED=0 go build -buildvcs=false -ldflags "-s -w" -o aguaxaca .
-      - name: lint - go vet
+      - name: 'lint: go vet'
         run: go vet
-      - name: lint - go fix
+      - name: 'lint: go fix'
         run: go fix
-      - name: test
+      - name: 'build server'
+        run: CGO_ENABLED=0 go build -buildvcs=false -ldflags "-s -w" -o aguaxaca .
+      - name: tests
         run: go test -v ./...

@@ -101,6 +101,7 @@ func (tc *TwitterAPICollector) DownloadImages() ([]string, error) {
 				imgURL = media.MediaURLHttps
 			}
 			if imgURL == "" {
+				tc.Log.Warn("photo with no usable media URL", "media", media)
 				continue
 			}
 			// Request the full-resolution image.

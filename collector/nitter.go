@@ -168,4 +168,3 @@ func (nc *NitterCollector) getFirefoxCollector() *colly.Collector {
 	})
 	return c
 }
-
